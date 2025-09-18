@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Uyumluluk Testi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+    h1 { margin-bottom: 15px; }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    button {
+      background: #ff9966;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    button:hover { background: #e67e22; }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Uyumluluk Testi 🔮</h1>
+
+    <label>Adın:</label>
+    <input type="text" id="name">
+
+    <label>Burcun:</label>
+    <select id="burc">
+      <option>Koç</option><option>Boğa</option><option>İkizler</option><option>Yengeç</option>
+      <option>Aslan</option><option>Başak</option><option>Terazi</option><option>Akrep</option>
+      <option>Yay</option><option>Oğlak</option><option>Kova</option><option>Balık</option>
+    </select>
+
+    <label>Yükselen Burcun:</label>
+    <input type="text" id="yukselen">
+
+    <label>Sevdiğin Sporlar:</label>
+    <textarea id="spor" placeholder="Futbol, yüzme..."></textarea>
+
+    <label>Korktuğun Şeyler:</label>
+    <textarea id="korku" placeholder="Yükseklik, yalnızlık..."></textarea>
+
+    <label>Sevdiğin Şeyler:</label>
+    <textarea id="sevdiklerin" placeholder="Müzik, kahve, seyahat..."></textarea>
+
+    <button onclick="findMatch()">Sonucu Gör</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function findMatch() {
+      const name = document.getElementById('name').value;
+      const burc = document.getElementById('burc').value;
+      const yukselen = document.getElementById('yukselen').value;
+      const spor = document.getElementById('spor').value;
+      const korku = document.getElementById('korku').value;
+      const sevdiklerin = document.getElementById('sevdiklerin').value;
+
+      let message = `${name}, senin burcun ${burc}, yükselenin ${yukselen}. `;
+      message += `Spor olarak ${spor} seviyorsun, korkuların arasında ${korku} var. `;
+      message += `En çok hoşlandığın şeyler: ${sevdiklerin}. `;
+
+      // Basit yorumlar
+      if (burc === "Aslan") {
+        message += "Sana en uygun kişi: karizmatik ve cesur biri. 🔥";
+      } else if (burc === "Balık") {
+        message += "Sana en uygun kişi: duygusal, anlayışlı ve romantik biri. 💙";
+      } else {
+        message += "Sana en uygun kişi: seni tamamlayan, uyumlu ve seni anlayacak biri. 💫";
+      }
+
+      document.getElementById('result').innerText = message;
+    }
+  </script>
+</body>
+</html>
